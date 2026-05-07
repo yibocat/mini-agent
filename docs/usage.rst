@@ -22,6 +22,12 @@ Provider credentials
 miniagent delegates model calls to LiteLLM, so authentication is configured
 through the environment variables expected by the provider you want to use.
 
+LiteLLM is the project's provider abstraction layer. Instead of teaching one
+SDK per model vendor, miniagent relies on LiteLLM to provide a single request
+surface and a mostly OpenAI-compatible response shape. That is why the runtime
+only needs a thin ``LLMProvider`` wrapper instead of multiple provider-specific
+integration paths.
+
 For an OpenAI-compatible model, for example:
 
 .. code-block:: bash
@@ -31,6 +37,13 @@ For an OpenAI-compatible model, for example:
 If you use another provider, follow LiteLLM's corresponding environment
 variable conventions and pass the appropriate model identifier into
 ``LLMProvider``.
+
+In other words, switching providers usually means changing configuration rather
+than rewriting the runtime. The main moving pieces are:
+
+- the model name passed into ``LLMProvider``
+- the provider credentials available in the environment
+- an optional API base URL when working with compatible proxy or gateway endpoints
 
 Minimal run
 -----------

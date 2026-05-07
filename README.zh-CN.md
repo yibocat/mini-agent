@@ -17,6 +17,7 @@ miniagent 刻意保持小而清晰：一个 provider 封装、一个 ReAct 执�
 
 - [为什么是 miniagent](#为什么是-miniagent)
 - [项目亮点](#项目亮点)
+- [为什么使用 LiteLLM](#为什么使用-litellm)
 - [架构概览](#架构概览)
 - [快速开始](#快速开始)
 - [最小示例](#最小示例)
@@ -41,6 +42,30 @@ miniagent 刻意保持小而清晰：一个 provider 封装、一个 ReAct 执�
 - `pytest` 测试套件
 - `ruff` 代码检查
 - 最小 Sphinx 文档系统
+
+## 为什么使用 LiteLLM
+
+miniagent 并不直接对接某一家模型厂商的 SDK，而是把 LiteLLM 作为模型调用边界。
+
+这样做是有意为之：
+
+- 可以避免运行时和单一 provider 深度耦合
+- 可以用一套统一的 chat-completion 接口对接不同模型服务
+- 可以沿用各家 provider 已有的环境变量约定来管理凭据
+- 可以让这个仓库保持为“极简 Agent 示例”，而不是某个厂商 SDK 的教学项目
+
+在这个项目里，LiteLLM 主要负责两件事：
+
+1. 接收类似 `gpt-4o-mini` 这样的模型标识
+2. 把请求转发给底层 provider，并返回接近 OpenAI 风格的响应结构
+
+miniagent 再通过 `LLMProvider` 对响应做一层归一化，得到 `LLMResponse`，这样
+ReAct runtime 就可以把注意力放在推理循环、工具调用和控制流上，而不是 provider 差异上。
+
+这也意味着，如果你之后要切换 provider，通常不需要改动 runtime 主体逻辑，大多只需要调整：
+
+- 传给 `LLMProvider` 的模型名
+- 对应 provider 的环境变量凭据
 
 ## 架构概览
 
@@ -71,6 +96,9 @@ LiteLLM 会读取各家 provider 约定的环境变量。例如：
 ```bash
 export OPENAI_API_KEY="your-api-key"
 ```
+
+也就是说，miniagent 自己并没有重新发明一套凭据配置系统，而是直接复用 LiteLLM
+已有的 provider 约定，这样后续切换 OpenAI-compatible、Anthropic、OpenRouter 等后端会更自然。
 
 ### 3. 运行测试
 
@@ -151,6 +179,8 @@ uv run sphinx-build -b html docs docs/_build/html
 ### 为什么选 LiteLLM？
 
 因为它可以把多 provider 的模型调用收敛到一个较薄的接口层里，而不会让整个运行时被框架抽象淹没。
+
+同时，它也让这个项目可以把重点放在 ReAct Agent 本身，而不是分别讲解每一家 provider 的 SDK 用法。
 
 ### 文档会输出到哪里？
 

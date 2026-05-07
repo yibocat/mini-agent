@@ -19,6 +19,7 @@ first adopting a large framework.
 
 - [Why miniagent](#why-miniagent)
 - [Highlights](#highlights)
+- [Why LiteLLM](#why-litellm)
 - [Architecture](#architecture)
 - [Quick start](#quick-start)
 - [Minimal example](#minimal-example)
@@ -43,6 +44,33 @@ first adopting a large framework.
 - `pytest` test suite
 - `ruff` linting
 - Minimal Sphinx documentation
+
+## Why LiteLLM
+
+miniagent does not talk to provider SDKs directly. Instead, it uses LiteLLM as
+the model integration boundary.
+
+That choice is intentional:
+
+- it keeps the runtime independent from any single model vendor
+- it lets the project use one chat-completion interface across multiple providers
+- it keeps credential handling aligned with standard provider environment variables
+- it avoids turning this repository into a provider-specific example
+
+In practice, LiteLLM is responsible for two things here:
+
+1. accepting a model identifier such as `gpt-4o-mini`
+2. forwarding requests to the underlying provider while returning an OpenAI-like response shape
+
+miniagent then wraps that response in `LLMProvider` and normalizes it into
+`LLMResponse` so the ReAct runtime can stay focused on reasoning, tool calls,
+and control flow.
+
+If you swap providers later, the rest of the runtime usually does not need to
+change. In most cases you only update:
+
+- the model name passed into `LLMProvider`
+- the corresponding provider credentials in your environment
 
 ## Architecture
 
@@ -75,6 +103,10 @@ LiteLLM reads the usual provider-specific environment variables. For example:
 ```bash
 export OPENAI_API_KEY="your-api-key"
 ```
+
+That means miniagent itself does not define a custom credential system. It
+leans on LiteLLM's existing provider conventions so the project remains easy to
+adapt to OpenAI-compatible, Anthropic, OpenRouter, and other supported backends.
 
 ### 3. Run the test suite
 
@@ -158,6 +190,9 @@ Implement the structural tool protocol and pass tool instances into
 
 It gives the project one thin integration surface for multiple model
 providers without adding framework-heavy abstractions to the runtime.
+
+It also lets the project stay focused on the ReAct loop itself instead of
+teaching a different SDK pattern for every provider.
 
 ### Where are the docs generated?
 
