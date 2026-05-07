@@ -1,0 +1,48 @@
+name: Feature request
+description: Propose an improvement or extension for miniagent.
+title: "feature: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement.
+        Please focus on the user problem and why the change belongs in a minimal agent project.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: Short description of the requested feature.
+      placeholder: Add a configurable retry strategy for provider calls
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem does this feature solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the change you would like to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe alternatives or workarounds you considered.
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope notes
+      description: Explain whether this fits the project's minimal design goals.
