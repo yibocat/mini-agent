@@ -23,7 +23,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "litellm>=1.67.0",
+    "litellm>=1.83.14",
 ]
 
 [dependency-groups]
