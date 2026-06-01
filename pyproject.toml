@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.11.11,<0.12"]
+requires = ["uv_build>=0.11.17,<0.12"]
 build-backend = "uv_build"
 
 [project]
@@ -23,17 +23,17 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "litellm>=1.67.0",
+    "litellm>=1.86.2",
 ]
 
 [dependency-groups]
 dev = [
-    "furo>=2024.8.6",
-    "pre-commit>=4.2.0",
-    "pytest>=8.3.3",
-    "pytest-asyncio>=0.24.0",
-    "ruff>=0.8.6",
-    "sphinx>=8.1.3",
+    "furo>=2025.12.19",
+    "pre-commit>=4.6.0",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.15.15",
+    "sphinx>=9.1.0",
 ]
 
 [tool.pytest.ini_options]
